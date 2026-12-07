@@ -1,17 +1,13 @@
 COMMENT =	portable C compiler
 
-## commit 8b92dab2899f1ba0b99e9e541e6be6c13b2a95bf
-## Author: Anders Magnusson <ragge@tethuvudet.se>
-## Date:   Fri Oct 23 13:09:00 2026 +0200
-## 
-##     Move out the locally-declared defines to their config files instead.
-## 
-COMMIT =	8b92dab2899f1ba0b99e9e541e6be6c13b2a95bf
+COMMIT =	5793c3e8f6b28da38bc25f057796d7c2b983f93f
 DIST_TUPLE +=	github PortableCC pcc ${COMMIT} .
-PKGNAME =	pcc-${PKGVER}
+PKGNAME =	pcc-${PKGVER.pcc}
 
 WANTLIB += c m
 
-RUN_DEPENDS =	lang/pcc/pcc-libs>=${PKGVER}
+RUN_DEPENDS =	lang/pcc/1.2.0.DEVEL/pcc-libs>=${PKGVER.pcc-libs}
+
+DEBUG_PACKAGES =	${BUILD_PACKAGES}
 
 .include <bsd.port.mk>
