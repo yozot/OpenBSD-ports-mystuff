@@ -1,38 +1,12 @@
-@bin bin/isabelle_client
-@bin bin/why3
+%%native%%
+!%%native%%
 lib/ocaml/why3/
 lib/ocaml/why3/META
-lib/ocaml/why3/why3.a
 lib/ocaml/why3/why3.cmi
 lib/ocaml/why3/why3.cmt
-lib/ocaml/why3/why3.cmx
-lib/ocaml/why3/why3.cmxa
-lib/ocaml/why3/why3.cmxs
 lib/why3/
 lib/why3/commands/
-lib/why3/commands/why3bench.cmxs
-lib/why3/commands/why3config.cmxs
-lib/why3/commands/why3doc.cmxs
-lib/why3/commands/why3execute.cmxs
-lib/why3/commands/why3extract.cmxs
-lib/why3/commands/why3pp.cmxs
-lib/why3/commands/why3prove.cmxs
-lib/why3/commands/why3realize.cmxs
-lib/why3/commands/why3replay.cmxs
-lib/why3/commands/why3session.cmxs
-lib/why3/commands/why3shell.cmxs
-lib/why3/commands/why3show.cmxs
-lib/why3/commands/why3wc.cmxs
-lib/why3/commands/why3webserver.cmxs
 lib/why3/plugins/
-lib/why3/plugins/cfg.cmxs
-lib/why3/plugins/coma.cmxs
-lib/why3/plugins/dimacs.cmxs
-lib/why3/plugins/forward_propagation.cmxs
-lib/why3/plugins/genequlin.cmxs
-lib/why3/plugins/microc.cmxs
-lib/why3/plugins/python.cmxs
-lib/why3/plugins/tptp.cmxs
 lib/why3/why3-call-pvs
 @bin lib/why3/why3cpulimit
 @bin lib/why3/why3server

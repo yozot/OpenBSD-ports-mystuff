@@ -1,6 +1,3 @@
-# unconditionally builds .cmxs files
-ONLY_FOR_ARCHS =	${OCAML_NATIVE_DYNLINK_ARCHS}
-
 COMMENT =		platform for deductive program verification
 
 V =			1.8.2

@@ -1,0 +1,21 @@
+with bytecode compilation, dynloading plugins emit error messages.
+
+  /usr/local/lib/why3/plugins/tptp cannot be loaded: Dynlink error: error while linking /usr/local/lib/why3/plugins/tptp.cma.
+  Reference to undefined global `Tptp_typing'
+  ......
+
+I believe the following discussion is the same topic:
+https://discussions.ocaml.org/t/issue-with-dynlink-and-bytecode/14293
+
+Index: src/util/plugin.ml
+--- src/util/plugin.ml.orig
++++ src/util/plugin.ml
+@@ -17,7 +17,7 @@ exception Plugin_Not_Found of plugin * string list
+ 
+ let loadfile f =
+   Debug.dprintf debug "Plugin loaded: %s@." f;
+-  Dynlink.loadfile_private f
++  Dynlink.loadfile f
+ 
+ 
+ let add_extension p =

@@ -31,4 +31,108 @@ see configure.
                           do not compile why3.elc
   --disable-java          do not use java in bench
 
--- yozo.  Wed Dec  9 15:05:34 JST 2026
+(*)
+on bytecode environment, dynamic linking emits error messages.
+"... cannot be loaded: Dynlok error: error while linking ..."
+
+I'm not sure how serious it is,
+it looks working "why3 prove ..." even with these error messages.
+
+the problem comes from src/util/plugin.ml, which uses Dynlink.loadfile_private.
+replacing to Dynlink.loadfile reduce the error messages.
+I'm not sure whether this replacing is the correct way or not.
+
+    conoha4$ why3 config list-provers
+    /usr/local/lib/why3/plugins/tptp cannot be loaded: Dynlink error: error while linking /usr/local/lib/why3/plugins/tptp.cma.
+    Reference to undefined global `Tptp_typing'
+    /usr/local/lib/why3/plugins/python cannot be loaded: Dynlink error: error while linking /usr/local/lib/why3/plugins/python.cma.
+    Reference to undefined global `Py_parser'
+    /usr/local/lib/why3/plugins/microc cannot be loaded: Dynlink error: error while linking /usr/local/lib/why3/plugins/microc.cma.
+    Reference to undefined global `Mc_parser'
+    /usr/local/lib/why3/plugins/coma cannot be loaded: Dynlink error: error while linking /usr/local/lib/why3/plugins/coma.cma.
+    Reference to undefined global `Coma_parser'
+    /usr/local/lib/why3/plugins/cfg cannot be loaded: Dynlink error: error while linking /usr/local/lib/why3/plugins/cfg.cma.
+    Reference to undefined global `Cfg_parser'
+    Z3 5.3.3
+    Z3 5.3.3 (counterexamples)
+    Z3 5.3.3 (noBV)
+    conoha4$ 
+
+    conoha4$ why3 prove -P z3 ../../GITLAB_INRIA/why3/tests/test-poly.why
+    /usr/local/lib/why3/plugins/tptp cannot be loaded: Dynlink error: error while linking /usr/local/lib/why3/plugins/tptp.cma.
+    Reference to undefined global `Tptp_typing'
+    /usr/local/lib/why3/plugins/python cannot be loaded: Dynlink error: error while linking /usr/local/lib/why3/plugins/python.cma.
+    Reference to undefined global `Py_parser'
+    /usr/local/lib/why3/plugins/microc cannot be loaded: Dynlink error: error while linking /usr/local/lib/why3/plugins/microc.cma.
+    Reference to undefined global `Mc_parser'
+    /usr/local/lib/why3/plugins/coma cannot be loaded: Dynlink error: error while linking /usr/local/lib/why3/plugins/coma.cma.
+    Reference to undefined global `Coma_parser'
+    /usr/local/lib/why3/plugins/cfg cannot be loaded: Dynlink error: error while linking /usr/local/lib/why3/plugins/cfg.cma.
+    Reference to undefined global `Cfg_parser'
+    Warning, file "../../GITLAB_INRIA/why3/tests/test-poly.why", line 39, characters 38-39: unused variable y
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 5, characters 10-15:
+    Goal g0.
+    Prover result is: Unknown (sat) (0.01s, 11 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 9, characters 9-16:
+    Goal g.
+    Prover result is: Unknown (sat) (0.02s, 15 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 22, characters 10-16:
+    Goal g0.
+    Prover result is: Valid (0.01s, 14 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 24, characters 10-34:
+    Goal g1.
+    Prover result is: Valid (0.00s, 209 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 28, characters 10-29:
+    Goal g2.
+    Prover result is: Unknown (sat) (0.02s, 207 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 33, characters 10-32:
+    Goal g3.
+    Prover result is: Valid (0.01s, 202 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 39, characters 10-87:
+    Goal g4.
+    Prover result is: Unknown (sat) (0.02s, 633 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 41, characters 10-52:
+    Goal g5.
+    Prover result is: Unknown (sat) (0.01s, 317 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 52, characters 8-32:
+    Goal g.
+    Prover result is: Unknown (sat) (0.02s, 1352 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 63, characters 9-67:
+    Goal g.
+    Prover result is: Valid (0.03s, 301 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 72, characters 8-30:
+    Goal g.
+    Prover result is: Valid (0.02s, 6 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 84, characters 8-30:
+    Goal g.
+    Prover result is: Valid (0.01s, 6 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 92, characters 8-26:
+    Goal g.
+    Prover result is: Valid (0.00s, 6 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 104, character 10 to line 106, character 22:
+    Goal g.
+    Prover result is: Valid (0.02s, 34 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 117, characters 11-32:
+    Goal g.
+    Prover result is: Valid (0.01s, 6 steps).
+    
+    File "../../GITLAB_INRIA/why3/tests/test-poly.why", line 135, characters 10-59:
+    Goal g.
+    Prover result is: Timeout (5.00s, 2507934 steps).
+    
+    
+-- yozo.  Thu Dec 10 00:48:39 JST 2026
