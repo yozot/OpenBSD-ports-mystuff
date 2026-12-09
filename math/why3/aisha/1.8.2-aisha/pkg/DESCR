@@ -1,0 +1,8 @@
+Why3 is a platform for deductive program verification. It provides a
+rich language for specification and programming, called WhyML, and
+relies on external theorem provers, both automated and interactive, to
+discharge verification conditions.
+
+Why3 comes with a standard library of logical theories and basic
+programming data structures. It is also used as an intermediate
+language by other verification tools such as Frama-C's WP plugin.

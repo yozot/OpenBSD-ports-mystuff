@@ -1,0 +1,34 @@
+(*)
+remove
+> lib/why3/plugins/hypothesis_selection.cmxs
+from PLIST, because it is not generated on my environment.
+it requires ocamlgraph.
+here we add
+option "--disable-hypothesis-selection" to CONFIGURE_ARGS.
+
+the same for Compressed sessions and Stackify.
+let's add "--disable-zip" and "--disable-stackify".
+
+(*)
+some more options happened to be disabled because of missing modules.
+we should explicitly enable/disable all options.
+see configure.
+
+  --disable-zip           do not use LZ compression to store session files
+  --disable-js-of-ocaml   do not use js-of-ocaml
+  --disable-re            use Str instead of Re for regular expressions
+  --disable-sexp          disable S-expression support for `Ptree` and `why3 pp`
+  --disable-ide           do not build Why3 IDE
+  --disable-web-ide       do not build Why3 Web IDE
+  --disable-coq-libs      do not build Coq realizations
+  --disable-pvs-libs      do not build PVS realizations
+  --disable-isabelle-libs do not build Isabelle realizations
+  --disable-mpfr          disable support for MPFR
+  --disable-hypothesis-selection
+                          do not support hypothesis selection
+  --disable-stackify      disable structure reconstruction algorithm for MLCFG
+  --disable-emacs-compilation
+                          do not compile why3.elc
+  --disable-java          do not use java in bench
+
+-- yozo.  Wed Dec  9 15:05:34 JST 2026

@@ -1,0 +1,37 @@
+Return-Path: <owner-ports+m164359=yozo=v007.vaio.ne.jp@openbsd.org>
+Date: Sat, 5 Dec 2026 13:07:12 -0500
+From: openbsd.ports@aisha.cc
+To: ports@openbsd.org
+Subject: [new] import math/why3 for updating devel/frama-c
+Message-ID: <axRP1Luc_-8ZOV3u@fwall>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+List-Help: <mailto:majordomo@openbsd.org?body=help>
+List-ID: <ports.openbsd.org>
+List-Owner: <mailto:owner-ports@openbsd.org>
+List-Post: <mailto:ports@openbsd.org>
+List-Subscribe: <mailto:majordomo@openbsd.org?body=sub%20ports>
+List-Unsubscribe: <mailto:majordomo@openbsd.org?body=unsub%20ports>
+X-Loop: ports@openbsd.org
+Precedence: bulk
+Sender: owner-ports@openbsd.org
+
+A new theorem prover based on z3 in the backend.
+Need this for updating devel/frama-c to latest.
+
+
+Why3 is a platform for deductive program verification. It provides a
+rich language for specification and programming, called WhyML, and
+relies on external theorem provers, both automated and interactive, to
+discharge verification conditions.
+
+Why3 comes with a standard library of logical theories and basic
+programming data structures. It is also used as an intermediate
+language by other verification tools such as Frama-C's WP plugin.
+
+
+OK?
+
+Aisha
+

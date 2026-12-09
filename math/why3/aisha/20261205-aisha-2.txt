@@ -1,0 +1,106 @@
+Return-Path: <owner-ports+m164362=yozo=v007.vaio.ne.jp@openbsd.org>
+Date: Sat, 5 Dec 2026 14:46:34 -0500
+From: openbsd.ports@aisha.cc
+To: ports@openbsd.org
+Subject: Re: [new] import math/why3 for updating devel/frama-c
+Message-ID: <20261205144634.000065e1@bsd.ac>
+In-Reply-To: <axRP1Luc_-8ZOV3u@fwall>
+References: <axRP1Luc_-8ZOV3u@fwall>
+X-Mailer: Claws Mail 4.3.0 (GTK 3.24.42; x86_64-w64-mingw32)
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MP_/6Ll/Xfc6W6zlz.2wc2lwHTC"
+List-Help: <mailto:majordomo@openbsd.org?body=help>
+List-ID: <ports.openbsd.org>
+List-Owner: <mailto:owner-ports@openbsd.org>
+List-Post: <mailto:ports@openbsd.org>
+List-Subscribe: <mailto:majordomo@openbsd.org?body=sub%20ports>
+List-Unsubscribe: <mailto:majordomo@openbsd.org?body=unsub%20ports>
+X-Loop: ports@openbsd.org
+Precedence: bulk
+Sender: owner-ports@openbsd.org
+
+--MP_/6Ll/Xfc6W6zlz.2wc2lwHTC
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+On Sat, 5 Dec 2026 13:07:12 -0500
+openbsd.ports@aisha.cc wrote:
+
+> A new theorem prover based on z3 in the backend.
+> Need this for updating devel/frama-c to latest.
+> 
+> 
+> Why3 is a platform for deductive program verification. It provides a
+> rich language for specification and programming, called WhyML, and
+> relies on external theorem provers, both automated and interactive, to
+> discharge verification conditions.
+> 
+> Why3 comes with a standard library of logical theories and basic
+> programming data structures. It is also used as an intermediate
+> language by other verification tools such as Frama-C's WP plugin.
+> 
+> 
+> OK?
+> 
+> Aisha
+> 
+
+
+now with the tarball
+
+
+--MP_/6Ll/Xfc6W6zlz.2wc2lwHTC
+Content-Type: application/x-compressed
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=why3.tgz
+
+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
+EL5N5GW+vWBZJM5aO+ichc3d79Os2BtxQO7HULJL4KsoI8u9euviQ7XEy+bugJd59X3i37HICdt7
+9mNzlf04fVQ//9He/f1H2zDq5z9eQsp//2Wc7v7+y9KMjvj9l6nXbv09iPT/47r7nlT4v3D9Xf83
+TN2sn/94AflBhcPX5ulIEgQrdZKzwOOqvEusilXBlcvR4Ivz7vLa6V6fvb9R377+8dfLs+5w4Iy6
+4/6nnnP+ZTTojz4U8H8U5exyOOyNxkB8/YynShXlk6jxWtdONEM579+MR91hTxSJRdr48ddPounu
+uHdxed3vCTVeiyvh8sFTRXl/OexddS8kf5ZlCf9rs7lYLDSZoMSp31SUH9TBxdVgbmh68eBnwKJb
+8QwnXbpUJsrKVe962B87V92zD0VTX2D0yufuaDzo/6z+9FZ1VT9M1FBNshmkq56i3PTHhSqPnYoO
+fZYFZJIQn3KNRSkj2jQV6SglkBiBKsPL84+DoqK8riGTeEX5+WN/cO6c9656o3MJenROgwJthDSa
+sVT9t/K6GPi6+J6kYjCymK+4OELx5pRFIkNUrj+Otpvbq6bAuPb7gzEqysebnnMx7H6QFhV2OLsc
+vetffLzuOTfjLwNR7Ef5Vmn3+kK00Wh44h6HvLtyJ65D80K3x3IvdneL5IMB4tJ/woqUfZfAPLpX
+tLnjcqgPcf3/UPmCTkRbitIdDJwxqNyTyxRWvtIf3Yy/KmURxIYgUNfvoj1FGV06MOPjjVEUmF43
+yEG7v024pyVxCsn67d//MJvj4fwPrJWxaBofp49nPP9rQd4h8792nf+9iOzmf62OrXU6lmmfGnpn
+9/nftmGbWrslnv812vXvP78HKe5NHNXd96TK/3XL2vV/w9KtOv97Abl53zUsW/2zTLFk5qWBPTT/
+/i/qWzU77d10vM8n9+F8aHb7px9O/Ja9Smex+8+M5kmvafdu9dtQP/spfguZ0L96SDudtt2yrFYd
+MGqppZZaaqmlllp+e/kvan6zkABQAAA=
+
+--MP_/6Ll/Xfc6W6zlz.2wc2lwHTC--
+
